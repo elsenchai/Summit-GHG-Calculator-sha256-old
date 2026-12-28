@@ -8,8 +8,8 @@ Zero-dependency static web app for estimating event/summit greenhouse gas (GHG) 
 
 | Action | Link / Command |
 | :--- | :--- |
-| **Open Live App** | [Launch on GitHub Pages](https://<your-username>.github.io/Summit-GHG-Calculator/) |
-| **CI Test Status** | [![Verify GHG Engine](https://github.com/<your-username>/Summit-GHG-Calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-username>/Summit-GHG-Calculator/actions/workflows/ci.yml) |
+| **Open Live App** | [Launch on GitHub Pages](https://elsenchai.github.io/Summit-GHG-Calculator/) |
+| **CI Test Status** | [![Verify GHG Engine](https://github.com/elsenchai/Summit-GHG-Calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-username>/Summit-GHG-Calculator/actions/workflows/ci.yml) |
 | **Emission Factors** | [`data/factors.json`](./data/factors.json) |
 | **Math Engine** | [`src/engine.js`](./src/engine.js) |
 
