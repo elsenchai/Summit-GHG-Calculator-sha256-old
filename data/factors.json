@@ -1,1 +1,47 @@
-
+{
+  "factorSetVersion": "DRAFT-PLACEHOLDER-2026",
+  "region": "TBD (e.g., Peninsular Malaysia / Global)",
+  "notes": "Placeholder values only. Replace with supervisor-approved dataset.",
+  "factors": {
+    "venue_electricity_kwh": {
+      "label": "Venue Grid Electricity",
+      "category": "venue",
+      "scope": 2,
+      "unit": "kWh",
+      "kgCO2ePerUnit": 0.50,
+      "source": "PLACEHOLDER"
+    },
+    "flight_economy_pkm": {
+      "label": "Attendee Flights (Economy)",
+      "category": "travel",
+      "scope": 3,
+      "unit": "passenger-km",
+      "kgCO2ePerUnit": 0.15,
+      "source": "PLACEHOLDER"
+    },
+    "hotel_night": {
+      "label": "Hotel Accommodation",
+      "category": "accommodation",
+      "scope": 3,
+      "unit": "room-night",
+      "kgCO2ePerUnit": 25.0,
+      "source": "PLACEHOLDER"
+    },
+    "catering_meal_standard": {
+      "label": "Standard Catered Meal",
+      "category": "catering",
+      "scope": 3,
+      "unit": "meal",
+      "kgCO2ePerUnit": 3.5,
+      "source": "PLACEHOLDER"
+    },
+    "waste_landfill_kg": {
+      "label": "Event Waste (Landfill)",
+      "category": "waste",
+      "scope": 3,
+      "unit": "kg",
+      "kgCO2ePerUnit": 0.45,
+      "source": "PLACEHOLDER"
+    }
+  }
+}
