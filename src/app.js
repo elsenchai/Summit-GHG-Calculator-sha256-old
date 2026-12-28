@@ -1,6 +1,5 @@
 import { calculateSummitGHG } from './engine.js';
 
-// Bounded state: only the active factor table and the latest report snapshot
 let factorSet = null;
 let lastReport = null;
 
@@ -13,6 +12,7 @@ const el = {
   attendees: document.getElementById('summit-attendees'),
   list: document.getElementById('activities-list'),
   addRowBtn: document.getElementById('add-row-btn'),
+  submitBtn: document.getElementById('calculate-btn'),
   rowTemplate: document.getElementById('activity-row-template'),
   reportSection: document.getElementById('report-section'),
   reportTitle: document.getElementById('report-title'),
@@ -38,7 +38,7 @@ function clearError() {
 
 function syncUnitLabel(row) {
   const key = row.querySelector('.factor-select').value;
-  const unit = factorSet?.factors?.[key]?.unit ?? '';
+  const unit = Object.hasOwn(factorSet.factors, key) ? factorSet.factors[key].unit : '';
   row.querySelector('.unit-label').textContent = unit;
 }
 
@@ -70,7 +70,6 @@ function renderReport(report) {
   el.statScopes.textContent =
     `${results.byScope[1]} / ${results.byScope[2]} / ${results.byScope[3]}`;
 
-  // Build rows in a detached fragment for a single clean DOM update
   const fragment = document.createDocumentFragment();
   for (const item of results.breakdown) {
     const tr = document.createElement('tr');
@@ -100,16 +99,15 @@ function downloadFile(content, filename, mimeType) {
   const link = document.createElement('a');
   link.href = url;
   link.download = filename;
+  document.body.appendChild(link);
   link.click();
-
-  // Release Blob memory after browser initiates download
+  link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function csvCell(value) {
   let str = String(value);
-  // Prevent spreadsheet formula injection on untrusted text fields
-  if (/^[=+\-@]/.test(str)) str = `'${str}`;
+  if (/^[=+\-@\t\r]/.test(str)) str = `'${str}`;
   return `"${str.replaceAll('"', '""')}"`;
 }
 
@@ -170,19 +168,20 @@ async function init() {
     el.badge.textContent = `Dataset: ${factorSet.factorSetVersion} (${factorSet.region})`;
   } catch (err) {
     el.badge.textContent = 'Dataset failed to load';
+    el.addRowBtn.disabled = true;
+    el.submitBtn.disabled = true;
     showError(`Could not load emission factors: ${err.message}`);
     return;
   }
 
-  // Event delegation: 2 listeners on the parent instead of per-row listeners
   el.list.addEventListener('click', (e) => {
-    if (e.target.matches('.remove-row-btn')) {
+    if (e.target instanceof Element && e.target.matches('.remove-row-btn')) {
       e.target.closest('.activity-row')?.remove();
     }
   });
 
   el.list.addEventListener('change', (e) => {
-    if (e.target.matches('.factor-select')) {
+    if (e.target instanceof Element && e.target.matches('.factor-select')) {
       syncUnitLabel(e.target.closest('.activity-row'));
     }
   });
