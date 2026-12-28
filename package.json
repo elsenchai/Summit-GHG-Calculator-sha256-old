@@ -1,8 +1,8 @@
 {
-  "name": "summit-ghg-calc",
+  "name": "summit-ghg-calculator",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test tests/engine.test.js"
   }
 }
