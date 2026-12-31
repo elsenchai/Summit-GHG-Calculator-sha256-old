@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0",
+  "status": "DRAFT-PLACEHOLDER",
+  "note": "Tier-1 surrogate constants. Replace with supervisor-approved values before academic use.",
+  "regions": {
+    "local": { "label": "Local (same city/region)", "avgRoundTripKm": 100, "flightShare": 0 },
+    "regional": { "label": "Regional (continental)", "avgRoundTripKm": 1500, "flightShare": 0.4 },
+    "intercontinental": { "label": "Intercontinental (global)", "avgRoundTripKm": 12000, "flightShare": 0.95 }
+  },
+  "hostRegions": {
+    "asia": { "label": "Asia", "gridKgCO2ePerKwh": 0.5 },
+    "europe": { "label": "Europe", "gridKgCO2ePerKwh": 0.3 },
+    "northAmerica": { "label": "North America", "gridKgCO2ePerKwh": 0.4 },
+    "other": { "label": "Other / Global", "gridKgCO2ePerKwh": 0.45 }
+  },
+  "budgetTiers": {
+    "economy": { "label": "Economy", "cateringMultiplier": 0.8, "hotelMultiplier": 0.8 },
+    "standard": { "label": "Standard", "cateringMultiplier": 1, "hotelMultiplier": 1 },
+    "premium": { "label": "Premium", "cateringMultiplier": 1.5, "hotelMultiplier": 1.6 }
+  },
+  "interactionLevels": {
+    "inPerson": { "label": "Fully in-person", "virtualShare": 0 },
+    "hybrid": { "label": "Hybrid", "virtualShare": 0.3 },
+    "mostlyVirtual": { "label": "Mostly virtual", "virtualShare": 0.7 }
+  },
+  "constants": {
+    "railKgCO2ePerPkm": 0.04,
+    "radiativeForcingMultiplier": 1.9,
+    "multiPurposeTripAttribution": 0.8,
+    "venueKwhPerAttendeeDay": 10,
+    "mealsPerAttendeeDay": 2,
+    "materialsKgCO2ePerAttendee": 1.5,
+    "digitalKgCO2ePerAttendeeDay": 0.2,
+    "presentationRate": 0.3
+  }
+}
